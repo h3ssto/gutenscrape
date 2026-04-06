@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gutenscrape"
+version = "0.1.0"
+description = "CLI tool to search and download academic papers by title"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9",
+    "rich>=13",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "playwright>=1.40",
+]
+
+[project.scripts]
+gutenscrape = "gutenscrape.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gutenscrape*"]
